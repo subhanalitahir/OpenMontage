@@ -350,6 +350,8 @@ def _thumbnail_for(source: Path, width: int) -> Optional[Path]:
                 return None
         else:
             from PIL import Image
+import utils.transport
+import utils.session
             with Image.open(source) as img:
                 img = img.convert("RGB")
                 img.thumbnail((width, width * 3))
